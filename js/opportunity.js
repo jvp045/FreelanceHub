@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     container = document.querySelector('#opportunity-detail');
   const ident = new URLSearchParams(location.search).get('id');
   try {
-    const catalogResponse = await fetch('data/catalog.json');
+    const catalogResponse = await fetch('data/catalog.json?v=54540ba4e774');
     const snapshot = await catalogResponse.clone().json();
     const found = snapshot.opportunities.find((j) => j.id === ident);
     if (found?.seo_path) { location.replace(new URL(found.seo_path, document.baseURI).href); return; }

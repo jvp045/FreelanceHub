@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       encodeURIComponent(document.querySelector('#hero-query').value);
   });
   try {
-    const response = await fetch('data/catalog.json');
+    const response = await fetch('data/catalog.json?v=54540ba4e774');
     if (!response.ok) throw new Error('Directory unavailable');
     const data = await response.json(),
       platforms = [...data.platforms].sort((a, b) => a.name.localeCompare(b.name));
