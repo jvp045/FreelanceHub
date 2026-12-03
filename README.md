@@ -14,3 +14,22 @@ To update: refresh the main application's sources, then run `python scripts/expo
 
 Exported at: 2026-11-25T19:45:03+00:00
 Listings: 1068
+
+## SEO release — 3 December 2026
+
+The custom domain is freelancehub.co.in. Google Analytics remains G-4J6WLKD4Q3.
+This edition includes real HTML opportunity pages under jobs/, unique metadata,
+canonical URLs, robots.txt, sitemap.xml, and a custom 404 page. Old query-string
+share links continue to resolve to the matching HTML page. Removed listings have
+no Apply link and are excluded from indexing. Incomplete source fields are not
+invented for Google JobPosting rich-result markup.
+
+This remains a static snapshot. Mercor is a dated snapshot pending automated
+access verification. Turing currently has no published roles with verified new
+account referrals. Begun coverage is its public featured selection only.
+
+The parent project maintains scripts/prepare_pages_release.py and
+scripts/check_pages_release.py. Run both after refreshing the backend database;
+review and test changes before committing/pushing this repository. The regular
+export script also calls the SEO preparation step. No backend/database/session
+credentials belong in this repository.

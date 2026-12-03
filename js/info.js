@@ -1,1 +1,1 @@
-document.addEventListener('DOMContentLoaded',()=>Site.header());
+document.addEventListener('DOMContentLoaded', () => Site.header());

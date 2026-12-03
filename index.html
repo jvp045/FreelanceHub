@@ -1,16 +1,239 @@
-<!doctype html><html lang="en"><head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4J6WLKD4Q3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-4J6WLKD4Q3');
-</script>
-<base href="./"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore remote freelance and part-time opportunities, platform guides, and referral links across professional disciplines."><title>Remote work. Real possibilities. · FreelanceHub</title><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="css/hub.css"><link rel="stylesheet" href="css/editorial.css"><script src="js/site.js" defer></script><script src="js/home.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header id="site-header" class="topbar"></header><main id="main">
-<section class="home-hero discovery-hero"><div class="wrap home-hero-grid"><div><div class="hero-kicker">Remote projects. Specialist skills. Real possibilities.</div><h1>Find work that<br><em>fits your expertise.</em></h1><p class="lead">Freelance, part-time and specialist opportunities. Explore roles worldwide and apply on the original platform.</p><form id="hero-search" class="hero-search"><label class="hidden" for="hero-query">Search opportunities</label><input id="hero-query" type="search" placeholder="Job title, skill or profession"><button class="primary" type="submit">Find opportunities</button></form><div class="quick-professions" aria-label="Popular professions"><a href="opportunities.html?profession=Software%20%26%20engineering">Engineering</a><a href="opportunities.html?profession=Healthcare%20%26%20medicine">Healthcare</a><a href="opportunities.html?profession=Languages%20%26%20translation">Languages</a><a href="opportunities.html">All professions</a></div><div class="hero-proof"><span><strong id="home-job-count">—</strong> listed opportunities</span><span><strong id="home-platform-count">—</strong> platforms</span></div><nav id="hero-platforms" class="hero-platforms" aria-label="Browse by platform"></nav><p class="hero-eligibility">Country eligibility varies by role. Referral links may earn us a commission.</p></div><section class="opportunity-preview" aria-labelledby="preview-title"><div class="preview-heading"><div><span class="eyebrow">Popular right now</span><h2 id="preview-title">Trending opportunities</h2></div><a href="opportunities.html">View all</a></div><div id="home-opportunities" aria-live="polite"><p class="muted">Loading opportunities…</p></div><p class="preview-note" id="trending-note"></p></section></div></section>
-<section class="wrap home-feed" id="browse-opportunities"><div class="section-heading"><div><span class="eyebrow">Find your next role</span><h2>Browse opportunities</h2></div><a href="opportunities.html">Open full directory</a></div><div class="home-feed-filters"><label>Search<input id="home-job-search" type="search" placeholder="Title, skill or platform"></label><label>Profession<select id="home-profession"></select></label><label>Layout<select id="home-layout"><option value="1">List</option><option value="2">2 columns</option><option value="3" selected>3 columns</option></select></label></div><p id="home-result-count" role="status"></p><div id="home-job-grid" class="opportunity-grid" data-columns="3"></div><div class="load-more-row"><button class="button quiet" id="load-more-jobs">Load more opportunities</button></div></section>
-<section class="home-directory"><div class="platform-directory"><div class="wrap editorial-section" id="directory"><div class="section-heading"><div><span class="eyebrow">Go deeper</span><h2>Choose a platform.</h2><p class="muted">All its opportunities, referral details and application guidance in one place.</p></div><label class="directory-search">Search platforms<input id="platform-search" type="search" placeholder="Name, profession or skill…"></label></div><p class="hint" id="platform-search-count" role="status"></p><div class="platform-tiles" id="home-platforms">Loading directory…</div></div></div></section>
-<section class="wrap home-help" id="how-it-works"><p><strong>Find your fit.</strong> Check eligibility and pay, read the platform guide, then apply on the original website.</p><a href="guides.html">Application tips</a></section>
-<section class="wrap editorial-section faq-layout" id="faq"><div><span class="eyebrow">A few things worth knowing</span><h2>Good questions.<br>Clear answers.</h2><p class="muted">A useful starting point for independent work.</p></div><div class="faq-list"><details><summary>Can I apply from anywhere in the world?</summary><p>We help people explore remote work across countries. Remote does not always mean worldwide eligibility: each role can have country, work-authorization, language or time-zone requirements. Confirm those details on the original listing.</p></details><details><summary>Is FreelanceHub the employer?</summary><p>No. We are an independent directory. Hiring, assessments, contracts and payments are managed by the listed platform or employer.</p></details><details><summary>How do your referral links work?</summary><p>Some platforms reward us when a referred person registers and meets their qualifying conditions. We label these links and display a referral code when available. Using a referral does not guarantee placement or a bonus for you.</p></details><details><summary>How current are the opportunities?</summary><p>This is a static snapshot. Listings update only when the owner republishes the site. Opportunity pages show their source-check date. A listing may change or close between checks, so confirm on the platform before applying.</p></details><details><summary>Can I save or share a particular opportunity?</summary><p>Every published opportunity has its own page. Use Share opportunity or Copy link to send that page, including its application link and referral details.</p></details><details><summary>Why do some platforms have no listed opportunities?</summary><p>Some are service marketplaces, some match work privately, and some sources are not connected yet. Their platform pages remain useful starting points without inventing open roles.</p></details></div></section>
-</main><footer id="site-footer" class="footer"></footer></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-4J6WLKD4Q3"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-4J6WLKD4Q3");
+    </script>
+    <base href="./" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+    <title>Remote Freelance &amp; Part-Time Opportunities | FreelanceHub</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/hub.css" />
+    <link rel="stylesheet" href="css/editorial.css" />
+    <script src="js/site.js" defer></script>
+    <script src="js/home.js" defer></script>
+  
+
+
+
+<!-- SEO START -->
+<meta name="description" content="Explore remote freelance, part-time and specialist roles in technology, healthcare, languages and more. Compare platforms and application requirements.">
+<link rel="canonical" href="https://freelancehub.co.in/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FreelanceHub"><meta property="og:title" content="Remote Freelance &amp; Part-Time Opportunities | FreelanceHub"><meta property="og:description" content="Explore remote freelance, part-time and specialist roles in technology, healthcare, languages and more. Compare platforms and application requirements."><meta property="og:url" content="https://freelancehub.co.in/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Remote Freelance &amp; Part-Time Opportunities | FreelanceHub"><meta name="twitter:description" content="Explore remote freelance, part-time and specialist roles in technology, healthcare, languages and more. Compare platforms and application requirements.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Remote Freelance & Part-Time Opportunities | FreelanceHub", "url": "https://freelancehub.co.in/", "description": "Explore remote freelance, part-time and specialist roles in technology, healthcare, languages and more. Compare platforms and application requirements.", "isPartOf": {"@type": "WebSite", "name": "FreelanceHub", "url": "https://freelancehub.co.in/"}}</script>
+<!-- SEO END -->
+</head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header id="site-header" class="topbar"></header>
+    <main id="main">
+      <section class="home-hero discovery-hero">
+        <div class="wrap home-hero-grid">
+          <div>
+            <div class="hero-kicker">
+              Remote projects. Specialist skills. Real possibilities.
+            </div>
+            <h1>Find work that<br /><em>fits your expertise.</em></h1>
+            <p class="lead">
+              Freelance, part-time and specialist opportunities. Explore roles
+              worldwide and apply on the original platform.
+            </p>
+            <form id="hero-search" class="hero-search">
+              <label class="hidden" for="hero-query">Search opportunities</label
+              ><input
+                id="hero-query"
+                type="search"
+                placeholder="Job title, skill or profession"
+              /><button class="primary" type="submit">
+                Find opportunities
+              </button>
+            </form>
+            <div class="quick-professions" aria-label="Popular professions">
+              <a
+                href="opportunities.html?profession=Software%20%26%20engineering"
+                >Engineering</a
+              ><a
+                href="opportunities.html?profession=Healthcare%20%26%20medicine"
+                >Healthcare</a
+              ><a
+                href="opportunities.html?profession=Languages%20%26%20translation"
+                >Languages</a
+              ><a href="opportunities.html">All professions</a>
+            </div>
+            <div class="hero-proof">
+              <span
+                ><strong id="home-job-count">—</strong> listed
+                opportunities</span
+              ><span
+                ><strong id="home-platform-count">—</strong> platforms</span
+              >
+            </div>
+            <nav
+              id="hero-platforms"
+              class="hero-platforms"
+              aria-label="Browse by platform"
+            ><a href="platforms/begun.html">Begun</a><a href="platforms/handshake.html">Handshake AI</a><a href="platforms/mercor.html">Mercor</a><a href="platforms/turing.html">Turing</a><a href="platforms/micro1.html">micro1</a></nav>
+            <p class="hero-eligibility">
+              Country eligibility varies by role. Referral links may earn us a
+              commission.
+            </p>
+          </div>
+          <section class="opportunity-preview" aria-labelledby="preview-title">
+            <div class="preview-heading">
+              <div>
+                <span class="eyebrow">Popular right now</span>
+                <h2 id="preview-title">Trending opportunities</h2>
+              </div>
+              <a href="opportunities.html">View all</a>
+            </div>
+            <div id="home-opportunities" aria-live="polite">
+              <p class="muted">Loading opportunities…</p>
+            </div>
+            <p class="preview-note" id="trending-note"></p>
+          </section>
+        </div>
+      </section>
+      <section class="wrap home-feed" id="browse-opportunities">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Find your next role</span>
+            <h2>Browse opportunities</h2>
+          </div>
+          <a href="opportunities.html">Open full directory</a>
+        </div>
+        <div class="home-feed-filters">
+          <label
+            >Search<input
+              id="home-job-search"
+              type="search"
+              placeholder="Title, skill or platform" /></label
+          ><label>Profession<select id="home-profession"></select></label
+          ><label
+            >Layout<select id="home-layout">
+              <option value="1">List</option>
+              <option value="2">2 columns</option>
+              <option value="3" selected>3 columns</option>
+            </select></label
+          >
+        </div>
+        <p id="home-result-count" role="status"></p>
+        <div id="home-job-grid" class="opportunity-grid" data-columns="3"></div>
+        <div class="load-more-row">
+          <button class="button quiet" id="load-more-jobs">
+            Load more opportunities
+          </button>
+        </div>
+      </section>
+      <section class="home-directory">
+        <div class="platform-directory">
+          <div class="wrap editorial-section" id="directory">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">Go deeper</span>
+                <h2>Choose a platform.</h2>
+                <p class="muted">
+                  All its opportunities, referral details and application
+                  guidance in one place.
+                </p>
+              </div>
+              <label class="directory-search"
+                >Search platforms<input
+                  id="platform-search"
+                  type="search"
+                  placeholder="Name, profession or skill…"
+              /></label>
+            </div>
+            <p class="hint" id="platform-search-count" role="status"></p>
+            <div class="platform-tiles" id="home-platforms">
+              Loading directory…
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap home-help" id="how-it-works">
+        <p>
+          <strong>Find your fit.</strong> Check eligibility and pay, read the
+          platform guide, then apply on the original website.
+        </p>
+        <a href="guides.html">Application tips</a>
+      </section>
+      <section class="wrap editorial-section faq-layout" id="faq">
+        <div>
+          <span class="eyebrow">A few things worth knowing</span>
+          <h2>Good questions.<br />Clear answers.</h2>
+          <p class="muted">A useful starting point for independent work.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Can I apply from anywhere in the world?</summary>
+            <p>
+              We help people explore remote work across countries. Remote does
+              not always mean worldwide eligibility: each role can have country,
+              work-authorization, language or time-zone requirements. Confirm
+              those details on the original listing.
+            </p>
+          </details>
+          <details>
+            <summary>Is FreelanceHub the employer?</summary>
+            <p>
+              No. We are an independent directory. Hiring, assessments,
+              contracts and payments are managed by the listed platform or
+              employer.
+            </p>
+          </details>
+          <details>
+            <summary>How do your referral links work?</summary>
+            <p>
+              Some platforms reward us when a referred person registers and
+              meets their qualifying conditions. We label these links and
+              display a referral code when available. Using a referral does not
+              guarantee placement or a bonus for you.
+            </p>
+          </details>
+          <details>
+            <summary>How current are the opportunities?</summary>
+            <p>
+              This is a static snapshot. Listings update only when the owner
+              republishes the site. Opportunity pages show their source-check
+              date. A listing may change or close between checks, so confirm on
+              the platform before applying.
+            </p>
+          </details>
+          <details>
+            <summary>Can I save or share a particular opportunity?</summary>
+            <p>
+              Every published opportunity has its own page. Use Share
+              opportunity or Copy link to send that page, including its
+              application link and referral details.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Why do some platforms have no listed opportunities?
+            </summary>
+            <p>
+              Some are service marketplaces, some match work privately, and some
+              sources are not connected yet. Their platform pages remain useful
+              starting points without inventing open roles.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer id="site-footer" class="footer"></footer>
+  </body>
+</html>
