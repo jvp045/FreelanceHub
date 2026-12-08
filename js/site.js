@@ -11,7 +11,7 @@ window.Site = {
   },
   header() {
     document.querySelector('#site-header').innerHTML =
-      `<div class="wrap nav"><a class="brand" href="index.html"><span class="mark">f.</span><span>Freelance<b>Hub</b></span></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button><nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#directory">Platforms</a><a href="opportunities.html">Opportunities</a><a href="index.html#how-it-works">How it works</a><a href="index.html#faq">FAQ</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div>`;
+      `<div class="wrap nav"><a class="brand" href="index.html"><span class="mark">f.</span><span>Freelance<b>Hub</b></span></a><button class="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button><nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#directory">Platforms</a><a href="opportunities.html">Opportunities</a><a href="index.html#how-it-works">How it works</a><a href="index.html#faq">FAQ</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="news.html" class="news-nav"><span aria-hidden="true">▤</span> News</a></nav></div>`;
     document.querySelector('.mobile-toggle').addEventListener('click', (e) => {
       const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
       e.currentTarget.setAttribute('aria-expanded', String(open));

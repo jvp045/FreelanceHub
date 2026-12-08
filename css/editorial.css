@@ -1510,3 +1510,6 @@ select {
   flex: 1;
   min-width: 0;
 }
+
+/* News navigation */
+.navlinks .news-nav{border-left:1px solid #64756f;padding-left:16px;white-space:nowrap}.navlinks{gap:16px}
