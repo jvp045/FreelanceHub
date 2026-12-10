@@ -1,8 +1,8 @@
 # FreelanceHub — GitHub Pages edition
 
-The News menu is temporarily hidden via `.navlinks .news-nav{display:none}` in
-`css/editorial.css`. News pages and posts are preserved. To enable the menu again,
-remove this rule and the matching hide block in the parent `scripts/add_pages_news.py`.
+The News menu is temporarily omitted from `js/site.js`; all news posts are preserved.
+To restore it, set `NEWS_MENU_ENABLED = True` in the parent `scripts/add_pages_news.py`,
+run that script, refresh the site.js cache key in HTML pages, and publish the changes.
 
 Upload the **contents of this folder** to the root of a dedicated GitHub repository (or its `/docs` folder). Do not upload the parent project, runtime database or owner key.
 
