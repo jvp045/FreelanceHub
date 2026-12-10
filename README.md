@@ -1,5 +1,9 @@
 # FreelanceHub — GitHub Pages edition
 
+The News menu is temporarily hidden via `.navlinks .news-nav{display:none}` in
+`css/editorial.css`. News pages and posts are preserved. To enable the menu again,
+remove this rule and the matching hide block in the parent `scripts/add_pages_news.py`.
+
 Upload the **contents of this folder** to the root of a dedicated GitHub repository (or its `/docs` folder). Do not upload the parent project, runtime database or owner key.
 
 In repository Settings → Pages, select Deploy from a branch, select your branch and `/(root)` (or `/docs`), and save. GitHub's branch publisher cannot select an arbitrary folder named Freelance GitHub Pages. Uploading this folder's contents into the repository root is the simplest option.

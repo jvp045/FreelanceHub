@@ -1512,4 +1512,6 @@ select {
 }
 
 /* News navigation */
+/* News menu temporarily hidden. Remove this rule to re-enable; keep news pages. */
+.navlinks .news-nav{display:none}
 .navlinks .news-nav{border-left:1px solid #64756f;padding-left:16px;white-space:nowrap}.navlinks{gap:16px}
