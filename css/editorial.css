@@ -1532,3 +1532,13 @@ select {
 /* News menu temporarily hidden. Remove this rule to re-enable; keep news pages. */
 .navlinks .news-nav{display:none}
 .navlinks .news-nav{border-left:1px solid #64756f;padding-left:16px;white-space:nowrap}.navlinks{gap:16px}
+
+
+/* Business channel links only: no phone-based chat destinations. */
+.footer-social { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--line); padding:26px 0; }
+.footer-social h3 { margin:0 0 8px; color:#e6eeef; font-size:1rem; }
+.footer-social p { margin:0; font-size:0.85rem; }
+.social-links { display:flex; flex-wrap:wrap; gap:10px; }
+.social-links a { display:inline-flex; align-items:center; min-height:44px; padding:10px 14px; border:1px solid var(--line); border-radius:8px; color:#e6eeef; font-size:0.85rem; text-decoration:none; }
+.social-links a:hover { background:#194637; border-color:#72d9b0; }
+.social-links a:focus-visible { outline:2px solid #72d9b0; outline-offset:3px; }
