@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       .map((v) => `<span>${e(v)}</span>`)
       .join(
         '',
-      )}</div><h2 style="margin-top:34px">About the opportunity</h2><div class="job-description">${formatJobDescription(job.description,e)}</div><div class="notice">Check the original listing for the full requirements, current rate and eligible countries. Remote work does not automatically mean worldwide eligibility.</div>${
+      )}</div><h2 style="margin-top:34px">About the opportunity</h2><div class="job-description">${formatJobDescription(job.description,e)}</div>${Site.descriptionActions(job)}<div class="notice">Check the original listing for the full requirements, current rate and eligible countries. Remote work does not automatically mean worldwide eligibility.</div>${
       Object.keys(job.details || {}).length
         ? `<h2>Role details</h2><dl class="role-details">${Object.entries(job.details)
             .map(
