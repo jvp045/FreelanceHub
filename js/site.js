@@ -96,7 +96,13 @@ window.Site = {
   sharing(job) {
     const path = this.path(job),
       full = new URL(path, document.baseURI).href;
-    return `<div class="share-actions"><button class="text-button" data-share="${this.esc(path)}" data-title="${this.esc(job.title)}">Share opportunity</button><button class="text-button" data-copy="${this.esc(full)}">Copy link</button></div>`;
+    return `<div class="share-actions"><button class="text-button icon-button" aria-label="Share opportunity" title="Share opportunity" data-share="${this.esc(path)}" data-title="${this.esc(job.title)}">${this.icon('share')}</button><button class="text-button icon-button" aria-label="Copy link" title="Copy link" data-copy="${this.esc(full)}">${this.icon('copy')}</button></div>`;
+  },
+  icon(name) {
+    const shape = name === 'share'
+      ? '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/>'
+      : '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>';
+    return `<svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
   },
   known(value) {
     return (
@@ -133,7 +139,7 @@ window.Site = {
       .map((v) => `<span>${e(v)}</span>`)
       .join(
         '',
-      )}</div>${this.known(job.compensation) ? `<strong class="job-pay">${e(job.compensation)}</strong>` : ''}<div class="job-actions"><a class="button primary" href="${apply}" target="_blank" rel="noopener sponsored">Apply</a><a class="text-button" href="${this.path(job)}">Details</a><button class="text-button" data-share="${this.path(job)}" data-title="${e(job.title)}">Share</button>${compact ? '' : `<button class="text-button" data-copy="${e(new URL(this.path(job), document.baseURI).href)}">Copy link</button>`}</div></article>`;
+      )}</div>${this.known(job.compensation) ? `<strong class="job-pay">${e(job.compensation)}</strong>` : ''}<div class="job-actions"><a class="button primary" href="${apply}" target="_blank" rel="noopener sponsored">Apply</a><a class="text-button" href="${this.path(job)}">Details</a><button class="text-button" data-share="${this.path(job)}" data-title="${e(job.title)}" aria-label="Share opportunity" title="Share opportunity">${this.icon("share")}</button>${compact ? '' : `<button class="text-button" data-copy="${e(new URL(this.path(job), document.baseURI).href)}" aria-label="Copy link" title="Copy link">${this.icon("copy")}</button>`}</div></article>`;
   },
   code(code) {
     return code

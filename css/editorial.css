@@ -647,10 +647,27 @@
   line-height: 1.2;
 }
 .opportunity-main .job-description {
+  white-space: normal;
   margin: 26px 0;
   font-size: 1rem;
-  line-height: 1.9;
+  line-height: 1.75;
 }
+.opportunity-main { min-width: 0; }
+.opportunity-main > h2 { margin: 36px 0 16px; }
+.job-description p { margin: 0 0 18px; }
+.job-description h3 { margin: 32px 0 12px; font-size: 1.15rem; line-height: 1.4; }
+.job-description ul, .job-description ol { margin: 0 0 24px; padding-left: 24px; }
+.job-description li { padding-left: 4px; margin: 0 0 10px; }
+.job-description li > ul, .job-description li > ol { margin: 10px 0 0; }
+.job-description > :first-child { margin-top: 0; }
+.job-description { max-width: 76ch; }
+.job-description hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.job-description strong { font-weight: 650; }
+.detail-coverage p { margin: 8px 0 0; }
+.action-icon { width: 20px; height: 20px; flex: none; vertical-align: middle; }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 9px; }
+.icon-button:hover { background: var(--surface); color: var(--accent); }
+.icon-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .opportunity-sidebar {
   position: sticky;
   top: 20px;

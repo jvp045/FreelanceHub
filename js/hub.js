@@ -261,7 +261,7 @@ function updateSummary() {
 async function load(initial = false) {
   const request = ++requestNumber;
   try {
-    const response = await fetch('data/catalog.json?v=285cab1ca451');
+    const response = await fetch('data/catalog.json?v=ff26de77b1ea');
     if (!response.ok) throw new Error('Unable to load the directory.');
     const data = await response.json();
     if (request !== requestNumber) return;
