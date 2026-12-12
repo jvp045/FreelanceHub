@@ -78,6 +78,9 @@ function render() {
       (!jobsView || !state.platform || item.platform_id === state.platform)
     );
   });
+  Discovery.highlight();
+  if (state.sort === 'pay')
+    items = [...items].sort((a,b) => Discovery.rate(b) - Discovery.rate(a));
   if (state.sort === 'name')
     items = [...items].sort((a, b) => (a.name || a.title).localeCompare(b.name || b.title));
   if (state.sort === 'most' && !jobsView)
@@ -277,6 +280,7 @@ async function load(initial = false) {
       if (!['platforms', 'opportunities'].includes(state.view)) state.view = 'platforms';
       setupFilters();
     }
+    Discovery.filters(data, selectedPlatform);
     updateSummary();
     render();
     $('#load-error').hidden = true;

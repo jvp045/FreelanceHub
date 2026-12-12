@@ -81,7 +81,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     profession.innerHTML =
       '<option value="">All professions</option>' +
       data.professions.map((p) => `<option>${e(p)}</option>`).join('');
+    Discovery.filters(data);
     function renderJobs() {
+      Discovery.highlight();
       const query = search.value.trim().toLowerCase();
       const jobs = data.opportunities.filter(
         (j) =>
