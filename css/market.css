@@ -1,0 +1,25 @@
+.market {padding-block:42px 70px;overflow-wrap:anywhere}
+.market h1 {font-size:clamp(2rem,5vw,3.6rem);line-height:1.1;letter-spacing:-.04em;margin:36px 0 16px}
+.market h2 {margin:34px 0 16px;font-size:1.45rem}
+.market p,.market dt,.market-list small,.market-filters p {color:var(--muted);line-height:1.6}
+.market a:not(.button),.market-links a {color:var(--accent);text-decoration:none}
+.market a:hover,.market-links a:hover {text-decoration:underline}
+.market-stats,.market-list,.market-compare,.market-filters {display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.market-stats {margin:26px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.market-stats div,.market-list a,.market-compare article {background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.market-stats strong {display:block;font-size:1.7rem;color:var(--accent)}
+.market-list a,.market-compare dl div {display:flex;justify-content:space-between;gap:10px;align-items:center}
+.market-list small {display:block;margin-top:7px;color:var(--muted)}
+.market-list a:hover {border-color:var(--accent)}
+.market-compare {margin-top:32px}
+.market-compare h2 {margin:0}
+.market-compare dl div {border-bottom:1px solid var(--line);padding:10px 0}
+.market-compare dd {margin:0;font-weight:600}
+.market-note {margin-top:32px;font-size:.9rem}
+.market-links {display:flex;gap:10px 20px;flex-wrap:wrap;font-size:.92rem;margin:18px 0}
+.market-filters {grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0}
+.market-filters label {display:grid;gap:6px;min-width:0;font-size:.85rem;color:var(--muted)}
+.market-filters :is(select,input) {width:100%;min-width:0;min-height:44px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px;font-size:1rem}
+.market-filters p {grid-column:1/-1;margin:0;font-size:.84rem}
+@media(max-width:800px){.market-filters,.market-stats {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.market-filters label:nth-child(-n+2){grid-column:1/-1}}

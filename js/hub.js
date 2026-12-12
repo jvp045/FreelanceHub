@@ -25,6 +25,7 @@ const state = {
   search: '',
   workType: '',
   platform: '',
+  country: '', language: '', minPay: '', maxPay: '',
   sort: 'newest',
 };
 const platformPath = (id) => `platforms/${encodeURIComponent(id)}.html`;
@@ -46,8 +47,12 @@ function platformCard(p) {
 }
 
 function jobCard(j) {
+  const place = j.places?.join(', ');
+  const display = place && !['Other region','Unspecified'].includes(place) &&
+    /^(Not specified|Remote|Fully remote|Remote . country eligibility varies)$/i.test(j.location)
+    ? {...j, location: place} : j;
   return Site.jobCard(
-    j,
+    display,
     catalog.platforms.find((p) => p.id === j.platform_id),
   );
 }
@@ -62,6 +67,10 @@ function render() {
   if (mostOption) mostOption.hidden = !!jobsView;
   let items = jobsView ? catalog.opportunities : catalog.platforms;
   if (selectedPlatform) items = items.filter((j) => j.platform_id === selectedPlatform.id);
+  const invalid = Number(state.minPay)<0 || Number(state.maxPay)<0 ||
+    (state.maxPay !== '' && Number(state.minPay)>Number(state.maxPay));
+  $('.market-filters [role=alert]').hidden = !invalid;
+  items = invalid ? [] : items.filter(matchesMarket);
   const q = state.search.trim().toLocaleLowerCase();
   items = items.filter((item) => {
     const p = jobsView ? catalog.platforms.find((p) => p.id === item.platform_id) : item;
@@ -80,7 +89,7 @@ function render() {
   });
   Discovery.highlight();
   if (state.sort === 'pay')
-    items = [...items].sort((a,b) => Discovery.rate(b) - Discovery.rate(a));
+    items = [...items].sort((a,b) => (b.hourly?.[1] ?? -1) - (a.hourly?.[1] ?? -1));
   if (state.sort === 'name')
     items = [...items].sort((a, b) => (a.name || a.title).localeCompare(b.name || b.title));
   if (state.sort === 'most' && !jobsView)
@@ -97,9 +106,9 @@ function render() {
         .slice((pageNumber - 1) * 12, pageNumber * 12)
         .map(jobsView ? jobCard : platformCard)
         .join('')
-    : `<div class="empty"><div class="empty-symbol" aria-hidden="true">◇</div><h3>${q || state.profession || state.workType || state.platform ? 'No matches for these filters' : 'Your next opportunity will appear here'}</h3><p>${q || state.profession || state.workType || state.platform ? 'Try another profession, a broader search, or clear your filters.' : 'No open opportunities have been published yet. Listings will appear when the owner adds them or connects a data source. Connected sources are checked every hour.'}</p><button id="empty-reset">${q || state.profession || state.workType || state.platform ? 'Clear filters' : 'Browse all platforms'}</button></div>`;
+    : `<div class="empty"><div class="empty-symbol" aria-hidden="true">◇</div><h3>${q || state.profession || state.workType || state.platform || marketKeys.some(k => state[k]) ? 'No matches for these filters' : 'Your next opportunity will appear here'}</h3><p>${q || state.profession || state.workType || state.platform || marketKeys.some(k => state[k]) ? 'Try another profession, a broader search, or clear your filters.' : 'No open opportunities have been published yet. Listings will appear when the owner adds them or connects a data source. Connected sources are checked every hour.'}</p><button id="empty-reset">${q || state.profession || state.workType || state.platform || marketKeys.some(k => state[k]) ? 'Clear filters' : 'Browse all platforms'}</button></div>`;
   $('#empty-reset')?.addEventListener('click', () => {
-    if (!q && !state.profession && !state.workType && !state.platform)
+    if (!q && !state.profession && !state.workType && !state.platform && !marketKeys.some(k => state[k]))
       window.location.href = '#directory';
     else clearFilters();
   });
@@ -125,6 +134,7 @@ function render() {
 }
 
 function clearFilters() {
+  for (const k of marketKeys) state[k] = $('#'+k).value = '';
   Object.assign(state, { profession: '', search: '', workType: '', platform: '' });
   $('#search').value = '';
   $('#profession').value = '';
@@ -134,7 +144,48 @@ function clearFilters() {
   render();
 }
 
+const marketKeys = ['country','language','minPay','maxPay'];
+function marketFilters() {
+  const rows = catalog.opportunities.filter(j => !selectedPlatform || j.platform_id === selectedPlatform.id);
+  const choices = (field, all) => {
+    const counts = new Map();
+    for (const row of rows) for (const value of row[field] || [])
+      counts.set(value, (counts.get(value) || 0) + 1);
+    const priority = x => x === 'India' ? 0 : x === 'Worldwide' ? 1 : 2;
+    return '<option value="">' + all + '</option>' + [...counts.keys()].sort((a,b) =>
+      priority(a)-priority(b) || a.localeCompare(b)).map(x =>
+      '<option value="'+escapeHTML(x)+'">'+escapeHTML(x)+' ('+counts.get(x)+')</option>').join('');
+  };
+  const panel = document.createElement('div');
+  panel.className = 'market-filters';
+  panel.innerHTML = '<label>Eligibility<select id="country">'+choices('places','All locations')+'</select></label>' +
+    '<label>Language in title<select id="language">'+choices('languages','All languages')+'</select></label>' +
+    '<label>From ($/hour)<input type="number" id="minPay" step="any" min="0" placeholder="0"></label>' +
+    '<label>To ($/hour)<input type="number" id="maxPay" step="any" min="0" placeholder="No limit"></label>' +
+    '<p>India and worldwide are separate. Pay filters use the highest listed USD hourly rate. Fixed fees and unknown rates are excluded when filtering.</p>' +
+    '<p role="alert" hidden>Enter a nonnegative range with the maximum at least as high as the minimum.</p>';
+  $('#directory .filters').after(panel);
+  for (const key of marketKeys) {
+    const input = $('#'+key);
+    input.value = state[key];
+    state[key] = input.value;
+    input.addEventListener(input.tagName === 'SELECT' ? 'change' : 'input', () => {
+      state[key] = input.value;
+      pageNumber = 1;
+      render();
+    });
+  }
+}
+function matchesMarket(item) {
+  if (state.country && !item.places?.includes(state.country)) return false;
+  if (state.language && !item.languages?.includes(state.language)) return false;
+  if (!state.minPay && !state.maxPay) return true;
+  const rate = item.hourly?.[1];
+  return rate != null && rate >= Number(state.minPay) && (!state.maxPay || rate <= Number(state.maxPay));
+}
+
 function setupFilters() {
+  marketFilters();
   const options = (items, title) =>
     `<option value="">${title}</option>` +
     items.map((v) => `<option>${escapeHTML(v)}</option>`).join('');
@@ -264,7 +315,7 @@ function updateSummary() {
 async function load(initial = false) {
   const request = ++requestNumber;
   try {
-    const response = await fetch('data/catalog.json?v=ff26de77b1ea');
+    const response = await fetch('data/catalog.json?v=1adba0de7a4b');
     if (!response.ok) throw new Error('Unable to load the directory.');
     const data = await response.json();
     if (request !== requestNumber) return;
