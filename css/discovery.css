@@ -34,3 +34,15 @@
   .fh-categories {flex-wrap:nowrap;overflow-x:auto;padding:4px 0 10px}
   .fh-categories button {flex:none}
 }
+
+.personal-tabs {display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.personal-tabs button {border:1px solid var(--line);border-radius:24px;padding:6px 12px}
+.personal-tabs button[aria-pressed=true],.fh-library [data-hub=open],.fh-library [data-hub=save]{color:var(--accent);border-color:var(--accent)}
+.fh-library [hidden]{display:none}
+.personal-item {padding:14px 0;border-top:1px solid var(--line)}
+.personal-item small {display:block;color:var(--muted);margin:6px 0}
+.fh-dialog label {display:block;text-align:left;font-size:.9rem}
+.fh-dialog form[id] {text-align:left;margin-top:16px}
+.fh-dialog input,.fh-dialog select {display:block;background:var(--bg);color:var(--text);border:1px solid var(--line);width:100%;padding:11px;border-radius:8px;margin:6px 0 12px;font-size:1rem}
+.fh-dialog [role=status]{color:var(--accent)}
+.fh-tools [data-track]{font-size:.81rem}
